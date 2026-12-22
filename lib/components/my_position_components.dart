@@ -1,7 +1,7 @@
 import 'dart:ui';
 
 import 'package:flame/components.dart';
-import 'package:game_project/my_rectangle_component.dart';
+import 'package:game_project/components/my_rectangle_component.dart';
 import 'package:material_ui/material_ui.dart';
 
 class MyPositionComponents extends PositionComponent {
@@ -20,7 +20,7 @@ class MyPositionComponents extends PositionComponent {
   void update(double dt) {
     angle += 0.015;
     super.update(dt);
-    print('last update since: $dt');
+    // print('last update since: $dt');
   }
 
   @override
