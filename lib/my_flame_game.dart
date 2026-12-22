@@ -19,6 +19,10 @@ class MyFlameGame extends FlameGame with TapCallbacks, HasCollisionDetection {
   final random = Random();
   int score = 0;
   late TextComponent scoreTextComponent;
+  late TextComponent remainingTimeTextComponent;
+  late Timer timer;
+  int remainingTime = 60;
+
   @override
   Future<void> onLoad() async {
     print(size);
@@ -39,15 +43,42 @@ class MyFlameGame extends FlameGame with TapCallbacks, HasCollisionDetection {
       scoreTextComponent = TextComponent(
         text: 'Score:$score',
         anchor: Anchor.topRight,
-        position: Vector2(size.x / 2, 10),
+        position: Vector2(size.x / 2.25, 10),
       ),
+    );
+
+    add(
+      remainingTimeTextComponent = TextComponent(
+        text: 'Time:${remainingTime}s',
+        anchor: Anchor.topRight,
+        position: Vector2(size.x / 2, 40),
+        textRenderer: TextPaint(style: TextStyle(fontSize: 30)),
+      ),
+    );
+    timer = Timer(
+      1,
+      autoStart: true,
+      repeat: true,
+      onTick: () {
+        remainingTime--;
+        if (remainingTime == 0) {
+          finishGame() {}
+        }
+      },
     );
     // add(Ball(radius: 20, number: 10));
     return super.onLoad();
   }
 
+  void finishGame() {
+    timer.stop();
+    ballSpawner.timer.stop();
+  }
+
   void update(double dt) {
+    timer.update(dt);
     scoreTextComponent.text = 'Score: $score';
+    remainingTimeTextComponent.text = 'Time:${remainingTime}s';
     super.update(dt);
     //  print('last update since: $dt');
   }
