@@ -10,7 +10,7 @@ class MyRectangleComponent extends RectangleComponent
   MyRectangleComponent({required super.position, required super.size})
     : super(anchor: Anchor.center);
 
-  final Paint circlePaint = Paint()..color = Colors.white;
+  final Paint circlePaint = Paint()..color = Colors.pink;
   Vector2 velocity = Vector2.zero();
   Vector2 target = Vector2.zero();
   final double speed = 50;
@@ -18,13 +18,13 @@ class MyRectangleComponent extends RectangleComponent
   @override
   Future<void> onLoad() async {
     add(RectangleHitbox());
-    paint = Paint()..color = Colors.deepPurple;
+    paint = Paint()..color = Colors.cyan;
     return super.onLoad();
   }
 
   void update(double dt) {
     super.update(dt);
-    // position.add(velocity * dt * speed);
+   // position.add(velocity * dt * speed);
     // if ((target - position).length < speed * dt) {
     //   position = target;
     //   velocity = Vector2.zero();

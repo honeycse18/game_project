@@ -2,6 +2,7 @@ import 'dart:ui';
 
 import 'package:flame/collisions.dart';
 import 'package:flame/components.dart';
+import 'package:flame/effects.dart';
 import 'package:flame/geometry.dart';
 import 'package:game_project/my_flame_game.dart';
 import 'package:material_ui/material_ui.dart';
@@ -27,6 +28,15 @@ class Ball extends CircleComponent {
       ),
     );
     add(numberTxtComponent);
+    // Future.delayed(Duration(seconds: 2), () {
+    //   removeFromParent();
+    // });
+    add(
+      SequenceEffect([
+        ScaleEffect.to(Vector2.all(0.0), EffectController(duration: 5)),
+        RemoveEffect(),
+      ]),
+    );
     return super.onLoad();
   }
 }
