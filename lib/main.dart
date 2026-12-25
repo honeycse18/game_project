@@ -7,6 +7,15 @@ void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Flame.device.fullScreen();
   await Flame.device.setLandscape();
+
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  new({super.key});
   final game = MyFlameGame();
-  runApp(GameWidget(game: game));
+  @override
+  Widget build(BuildContext context) {
+    return GameWidget(game: game);
+  }
 }

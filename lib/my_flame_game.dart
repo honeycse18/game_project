@@ -36,7 +36,7 @@ class MyFlameGame extends FlameGame with TapCallbacks, HasCollisionDetection {
     // add(MyPositionComponents());
     // add(MyRectangleComponent(position: size / 2, size: Vector2(50, 150)));
     // add(MyRectangleComponent(position: size / 2, size: Vector2(50, 150)));
-    add(mrc = MyRectangleComponent(position: size / 2, size: Vector2(50, 150)));
+    //add(mrc = MyRectangleComponent(position: size / 2, size: Vector2(50, 150)));
     add(
       ballSpawner = SpawnComponent(
         period: 1,

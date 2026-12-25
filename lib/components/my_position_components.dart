@@ -26,6 +26,6 @@ class MyPositionComponents extends PositionComponent {
   @override
   void render(Canvas canvas) {
     super.render(canvas);
-    canvas.drawRect(size.toRect(), Paint()..color = Colors.blue);
+    canvas.drawRect(size.toRect(), Paint()..color = Colors.lightGreenAccent);
   }
 }
