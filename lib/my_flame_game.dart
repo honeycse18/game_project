@@ -12,7 +12,7 @@ import 'package:flame/experimental.dart';
 
 class MyFlameGame extends FlameGame with TapCallbacks, HasCollisionDetection {
   @override
-  Color backgroundColor() => Colors.black;
+  Color backgroundColor() => Colors.teal;
   bool get debugMode => false;
   late SpawnComponent ballSpawner;
   late MyRectangleComponent mrc;
@@ -51,7 +51,7 @@ class MyFlameGame extends FlameGame with TapCallbacks, HasCollisionDetection {
       scoreTextComponent = TextComponent(
         text: 'Score:$score',
         anchor: Anchor.topRight,
-        position: Vector2(size.x / 2.25, 10),
+        position: Vector2(size.x, 10),
       ),
     );
     add(
